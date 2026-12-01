@@ -154,6 +154,8 @@ mark{background:var(--gold-soft);color:var(--gold);border-radius:4px;padding:0 2
 .linkish{background:none;border:0;color:var(--accent);font-weight:700;padding:8px 0;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
 
 /* vocab flashcards */
+.seg .span2{grid-column:span 2}
+.btn:disabled{opacity:.5;cursor:default}
 .voc-label{font-weight:700;font-size:.9rem;margin:14px 0 0}
 .flash{text-align:center;min-height:230px;display:flex;flex-direction:column;justify-content:center;gap:4px}
 .flash .w-de{font-family:var(--f-display);font-size:2rem;line-height:1.2}
@@ -226,7 +228,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent)}
   <!-- REGELN -->
   <section id="v-rules" hidden>
     <h2>Merkhilfe auf einen Blick</h2>
-    <p class="lead">Nur Singular und „wir“. Zwei Regeln reichen für alle Verben. Bei drei Verben gibt es eine kleine Besonderheit.</p>
+    <p class="lead">Nur Singular und „wir“. Zwei Regeln reichen für fast alle Verben. Ausnahmen wie „haben“ oder „geben“ erklärt die Tabelle im Kasten „Besonderheit“.</p>
     <div class="rule">
       <h3>Präsens: die Vorsilbe zeigt die Person</h3>
       <p>Vorne am Verb steht ein Präfix. Bei „du“ (weiblich) kommt zusätzlich die Endung <b>-īna</b> dazu.</p>
@@ -351,7 +353,7 @@ const VERBS = [
    deP:["schlafe","schläfst","schläfst","schläft","schläft","schlafen"], deF:["schlief","schliefst","schliefst","schlief","schlief","schliefen"],
    arP:["أَنَامُ","تَنَامُ","تَنَامِينَ","يَنَامُ","تَنَامُ","نَنَامُ"],
    arF:["نِمْتُ","نِمْتَ","نِمْتِ","نَامَ","نَامَتْ","نِمْنَا"]},
-  {id:"kataba", de:"schreiben", tr:"kataba", ar:"كَتَبَ", pStem:"ktub", fStem:"katab",
+  {id:"kataba", de:"schreiben", tr:"kataba", ar:"كَتَبَ", pStem:"ktub", fStem:"katab", k4:true,
    deP:["schreibe","schreibst","schreibst","schreibt","schreibt","schreiben"], deF:["schrieb","schriebst","schriebst","schrieb","schrieb","schrieben"],
    arP:["أَكْتُبُ","تَكْتُبُ","تَكْتُبِينَ","يَكْتُبُ","تَكْتُبُ","نَكْتُبُ"],
    arF:["كَتَبْتُ","كَتَبْتَ","كَتَبْتِ","كَتَبَ","كَتَبَتْ","كَتَبْنَا"]},
@@ -368,11 +370,109 @@ const VERBS = [
    note:"Hohles Verb wie qāla: kuntu, aber kāna. Im Präsens lässt man „sein“ im Satz meist weg (anā fī l-bayt = ich bin zu Hause). yakūnu benutzt man eher für „gewöhnlich sein“ oder nach Wörtern wie „muss“.",
    deP:["bin","bist","bist","ist","ist","sind"], deF:["war","warst","warst","war","war","waren"],
    arP:["أَكُونُ","تَكُونُ","تَكُونِينَ","يَكُونُ","تَكُونُ","نَكُونُ"],
-   arF:["كُنْتُ","كُنْتَ","كُنْتِ","كَانَ","كَانَتْ","كُنَّا"]}
+   arF:["كُنْتُ","كُنْتَ","كُنْتِ","كَانَ","كَانَتْ","كُنَّا"]},
+  // Kapitel 4 (VHS A1)
+  {id:"tamanna", de:"wünschen", tr:"tamannā", ar:"تَمَنَّى", k4:true,
+   trP:[["a","tamann","ā"],["ta","tamann","ā"],["ta","tamann","ayna"],["ya","tamann","ā"],["ta","tamann","ā"],["na","tamann","ā"]],
+   trF:[["tamannay","tu"],["tamannay","ta"],["tamannay","ti"],["tamann","ā"],["tamann","at"],["tamannay","nā"]],
+   note:"Das Verb endet auf einen Vokal. Im Präsens bleibt -ā am Ende (atamannā), bei „du (f.)“ heißt es -ayna. Im Perfekt wird vor den Endungen -tu, -ta, -ti, -nā ein -ay- eingeschoben (tamannaytu).",
+   deP:["wünsche","wünschst","wünschst","wünscht","wünscht","wünschen"], deF:["wünschte","wünschtest","wünschtest","wünschte","wünschte","wünschten"],
+   arP:["أَتَمَنَّى","تَتَمَنَّى","تَتَمَنَّيْنَ","يَتَمَنَّى","تَتَمَنَّى","نَتَمَنَّى"],
+   arF:["تَمَنَّيْتُ","تَمَنَّيْتَ","تَمَنَّيْتِ","تَمَنَّى","تَمَنَّتْ","تَمَنَّيْنَا"]},
+  {id:"zara", de:"besuchen", tr:"zāra", ar:"زَارَ", pStem:"zūr", fStem:"zur", fStem2:"zār", k4:true,
+   note:"Hohles Verb wie qāla: Im Perfekt wird das lange ā vor den Endungen -tu, -ta, -ti, -nā zu kurzem u (zurtu). Bei er/sie bleibt es lang (zāra, zārat).",
+   deP:["besuche","besuchst","besuchst","besucht","besucht","besuchen"], deF:["besuchte","besuchtest","besuchtest","besuchte","besuchte","besuchten"],
+   arP:["أَزُورُ","تَزُورُ","تَزُورِينَ","يَزُورُ","تَزُورُ","نَزُورُ"],
+   arF:["زُرْتُ","زُرْتَ","زُرْتِ","زَارَ","زَارَتْ","زُرْنَا"]},
+  {id:"amila", de:"arbeiten", tr:"ʿamila", ar:"عَمِلَ", pStem:"ʿmal", fStem:"ʿamil", k4:true,
+   deP:["arbeite","arbeitest","arbeitest","arbeitet","arbeitet","arbeiten"], deF:["arbeitete","arbeitetest","arbeitetest","arbeitete","arbeitete","arbeiteten"],
+   arP:["أَعْمَلُ","تَعْمَلُ","تَعْمَلِينَ","يَعْمَلُ","تَعْمَلُ","نَعْمَلُ"],
+   arF:["عَمِلْتُ","عَمِلْتَ","عَمِلْتِ","عَمِلَ","عَمِلَتْ","عَمِلْنَا"]},
+  {id:"inda", de:"haben", tr:"ʿinda", ar:"عِنْدَ", k4:true, markEnd:true,
+   trP:[["","ʿind","ī"],["","ʿinda","ka"],["","ʿinda","ki"],["","ʿinda","hu"],["","ʿinda","hā"],["","ʿinda","nā"]],
+   trF:[["kāna ʿind","ī"],["kāna ʿinda","ka"],["kāna ʿinda","ki"],["kāna ʿinda","hu"],["kāna ʿinda","hā"],["kāna ʿinda","nā"]],
+   note:"„Haben“ ist im Arabischen kein Verb: ʿinda heißt „bei“. ʿindī = „bei mir“ = ich habe. Die Endung zeigt die Person, ähnlich wie beim Perfekt. Für die Vergangenheit stellt man kāna davor, das bleibt immer gleich: kāna ʿindī = ich hatte.",
+   deP:["habe","hast","hast","hat","hat","haben"], deF:["hatte","hattest","hattest","hatte","hatte","hatten"],
+   arP:["عِنْدِي","عِنْدَكَ","عِنْدَكِ","عِنْدَهُ","عِنْدَهَا","عِنْدَنَا"],
+   arF:["كَانَ عِنْدِي","كَانَ عِنْدَكَ","كَانَ عِنْدَكِ","كَانَ عِنْدَهُ","كَانَ عِنْدَهَا","كَانَ عِنْدَنَا"]},
+  {id:"ata", de:"geben", tr:"aʿṭā", ar:"أَعْطَى", k4:true,
+   trP:[["u","ʿṭ","ī"],["tu","ʿṭ","ī"],["tu","ʿṭ","īna"],["yu","ʿṭ","ī"],["tu","ʿṭ","ī"],["nu","ʿṭ","ī"]],
+   trF:[["aʿṭay","tu"],["aʿṭay","ta"],["aʿṭay","ti"],["aʿṭ","ā"],["aʿṭ","at"],["aʿṭay","nā"]],
+   note:"Hier sind die Vorsilben im Präsens u-, tu-, yu-, nu- statt a-, ta-, ya-, na- (uʿṭī = ich gebe). Im Perfekt wird vor -tu, -ta, -ti, -nā ein -ay- eingeschoben (aʿṭaytu).",
+   deP:["gebe","gibst","gibst","gibt","gibt","geben"], deF:["gab","gabst","gabst","gab","gab","gaben"],
+   arP:["أُعْطِي","تُعْطِي","تُعْطِينَ","يُعْطِي","تُعْطِي","نُعْطِي"],
+   arF:["أَعْطَيْتُ","أَعْطَيْتَ","أَعْطَيْتِ","أَعْطَى","أَعْطَتْ","أَعْطَيْنَا"]},
+  {id:"taallama", de:"lernen", tr:"taʿallama", ar:"تَعَلَّمَ", pStem:"taʿallam", fStem:"taʿallam", k4:true,
+   deP:["lerne","lernst","lernst","lernt","lernt","lernen"], deF:["lernte","lerntest","lerntest","lernte","lernte","lernten"],
+   arP:["أَتَعَلَّمُ","تَتَعَلَّمُ","تَتَعَلَّمِينَ","يَتَعَلَّمُ","تَتَعَلَّمُ","نَتَعَلَّمُ"],
+   arF:["تَعَلَّمْتُ","تَعَلَّمْتَ","تَعَلَّمْتِ","تَعَلَّمَ","تَعَلَّمَتْ","تَعَلَّمْنَا"]},
+  {id:"samia", de:"hören", tr:"samiʿa", ar:"سَمِعَ", pStem:"smaʿ", fStem:"samiʿ", k4:true,
+   deP:["höre","hörst","hörst","hört","hört","hören"], deF:["hörte","hörtest","hörtest","hörte","hörte","hörten"],
+   arP:["أَسْمَعُ","تَسْمَعُ","تَسْمَعِينَ","يَسْمَعُ","تَسْمَعُ","نَسْمَعُ"],
+   arF:["سَمِعْتُ","سَمِعْتَ","سَمِعْتِ","سَمِعَ","سَمِعَتْ","سَمِعْنَا"]}
+];
+
+// Vokabeln ohne Konjugation (Kapitel 4). fem = weibliche Form, note = Zusatzinfo auf der Rückseite
+const WORDS = [
+  {kind:"n", de:"Seite", tr:"ṣafḥa", ar:"صَفْحَة"},
+  {kind:"n", de:"Woche", tr:"usbūʿ", ar:"أُسْبُوع"},
+  {kind:"n", de:"Milch", tr:"ḥalīb", ar:"حَلِيب"},
+  {kind:"n", de:"Saft", tr:"ʿaṣīr", ar:"عَصِير"},
+  {kind:"n", de:"Onkel (väterlicherseits)", tr:"ʿamm", ar:"عَمّ"},
+  {kind:"n", de:"Onkel (mütterlicherseits)", tr:"khāl", ar:"خَال"},
+  {kind:"n", de:"Tante (väterlicherseits)", tr:"ʿamma", ar:"عَمَّة"},
+  {kind:"n", de:"Tante (mütterlicherseits)", tr:"khāla", ar:"خَالَة"},
+  {kind:"n", de:"Bruder", tr:"akh", ar:"أَخ"},
+  {kind:"n", de:"Schwester", tr:"ukht", ar:"أُخْت"},
+  {kind:"n", de:"Großvater", tr:"jadd", ar:"جَدّ", note:"Gilt für beide Seiten. Genauer: jaddī li-ummī (mütterlicherseits), jaddī li-abī (väterlicherseits)."},
+  {kind:"n", de:"Großmutter", tr:"jadda", ar:"جَدَّة", note:"Gilt für beide Seiten. Genauer: jaddatī li-ummī (mütterlicherseits), jaddatī li-abī (väterlicherseits)."},
+  {kind:"n", de:"Familie", tr:"ʿāʾila", ar:"عَائِلَة", note:"Auch üblich: usra أُسْرَة"},
+  {kind:"n", de:"Wetter", tr:"ṭaqs", ar:"طَقْس", note:"Auch üblich: jaww جَوّ"},
+  {kind:"n", de:"Roman", tr:"riwāya", ar:"رِوَايَة"},
+  {kind:"n", de:"Firma", tr:"sharika", ar:"شَرِكَة"},
+  {kind:"n", de:"Gedicht", tr:"qaṣīda", ar:"قَصِيدَة"},
+  {kind:"n", de:"Frage", tr:"suʾāl", ar:"سُؤَال"},
+  {kind:"n", de:"Bild", tr:"ṣūra", ar:"صُورَة"},
+  {kind:"n", de:"Wohnung", tr:"shaqqa", ar:"شَقَّة"},
+  {kind:"n", de:"Etage, Stockwerk", tr:"ṭābiq", ar:"طَابِق", note:"Auch üblich: dawr دَوْر. Im 3. Stock = fī ṭ-ṭābiq ath-thālith"},
+  {kind:"a", de:"unten", tr:"fī l-asfal", ar:"فِي الْأَسْفَل", note:"„unter“ (z. B. unter dem Tisch) = taḥta تَحْتَ"},
+  {kind:"a", de:"letzte (Woche)", tr:"al-māḍī", ar:"الْمَاضِي", fem:["al-māḍiya","الْمَاضِيَة"], note:"al-usbūʿ al-māḍī = letzte Woche"},
+  {kind:"a", de:"lecker", tr:"laḏīḏ", ar:"لَذِيذ", fem:["laḏīḏa","لَذِيذَة"]},
+  {kind:"a", de:"heiß", tr:"ḥārr", ar:"حَارّ", fem:["ḥārra","حَارَّة"]},
+  {kind:"a", de:"warm", tr:"dāfiʾ", ar:"دَافِئ", fem:["dāfiʾa","دَافِئَة"]},
+  {kind:"a", de:"kalt", tr:"bārid", ar:"بَارِد", fem:["bārida","بَارِدَة"]},
+  {kind:"a", de:"schnell", tr:"sarīʿ", ar:"سَرِيع", fem:["sarīʿa","سَرِيعَة"]},
+  {kind:"a", de:"langsam", tr:"baṭīʾ", ar:"بَطِيء", fem:["baṭīʾa","بَطِيئَة"]},
+  {kind:"a", de:"nicht schnell", tr:"ghayr sarīʿ", ar:"غَيْر سَرِيع", fem:["ghayr sarīʿa","غَيْر سَرِيعَة"], note:"Auch möglich: laysa sarīʿan لَيْسَ سَرِيعًا (er ist nicht schnell)"},
+  {kind:"a", de:"alt (Menschen)", tr:"kabīr", ar:"كَبِير", fem:["kabīra","كَبِيرَة"], note:"Eigentlich „groß“. Für Dinge: qadīm قَدِيم (alt) – jadīd جَدِيد (neu)"},
+  {kind:"a", de:"jung", tr:"ṣaghīr", ar:"صَغِير", fem:["ṣaghīra","صَغِيرَة"], note:"Eigentlich „klein“. Junger Mann / Jugendlicher: shābb شَابّ"},
+  {kind:"a", de:"müde", tr:"taʿbān", ar:"تَعْبَان", fem:["taʿbāna","تَعْبَانَة"], note:"Auch üblich: mutʿab مُتْعَب"},
+  {kind:"z", de:"erste (1.)", tr:"al-awwal", ar:"الْأَوَّل", fem:["al-ūlā","الْأُولَى"], note:"Unregelmäßig! aṭ-ṭābiq al-awwal = der 1. Stock"},
+  {kind:"z", de:"zweite (2.)", tr:"ath-thānī", ar:"الثَّانِي", fem:["ath-thāniya","الثَّانِيَة"]},
+  {kind:"z", de:"dritte (3.)", tr:"ath-thālith", ar:"الثَّالِث", fem:["ath-thālitha","الثَّالِثَة"]},
+  {kind:"z", de:"vierte (4.)", tr:"ar-rābiʿ", ar:"الرَّابِع", fem:["ar-rābiʿa","الرَّابِعَة"]},
+  {kind:"z", de:"fünfte (5.)", tr:"al-khāmis", ar:"الْخَامِس", fem:["al-khāmisa","الْخَامِسَة"]},
+  {kind:"z", de:"sechste (6.)", tr:"as-sādis", ar:"السَّادِس", fem:["as-sādisa","السَّادِسَة"]},
+  {kind:"z", de:"siebte (7.)", tr:"as-sābiʿ", ar:"السَّابِع", fem:["as-sābiʿa","السَّابِعَة"]},
+  {kind:"z", de:"achte (8.)", tr:"ath-thāmin", ar:"الثَّامِن", fem:["ath-thāmina","الثَّامِنَة"]},
+  {kind:"z", de:"neunte (9.)", tr:"at-tāsiʿ", ar:"التَّاسِع", fem:["at-tāsiʿa","التَّاسِعَة"]},
+  {kind:"z", de:"zehnte (10.)", tr:"al-ʿāshir", ar:"الْعَاشِر", fem:["al-ʿāshira","الْعَاشِرَة"]},
+  {kind:"z", de:"elfte (11.)", tr:"al-ḥādī ʿashar", ar:"الْحَادِي عَشَر", fem:["al-ḥādiya ʿashrata","الْحَادِيَةَ عَشْرَةَ"]},
+  {kind:"z", de:"zwölfte (12.)", tr:"ath-thānī ʿashar", ar:"الثَّانِي عَشَر", fem:["ath-thāniya ʿashrata","الثَّانِيَةَ عَشْرَةَ"]}
 ];
 
 // One form = {tr, html (translit with marked affix), ar, de}
 function form(v, tense, p){
+  // verbs outside the stem pattern (ʿinda, aʿṭā, tamannā) list their split forms: pres [pre, stem, end], perf [stem, suffix]
+  if(tense==="pres" && v.trP){
+    const [pre, stem, end] = v.trP[p];
+    const html = `${pre?`<mark>${pre}</mark>`:""}${stem}${v.markEnd || p===2 ? `<mark>${end}</mark>` : end}`;
+    return {tr:pre+stem+end, html, ar:v.arP[p], de:`${PRON[p].de} ${v.deP[p]}`};
+  }
+  if(tense==="perf" && v.trF){
+    const [stem, suf] = v.trF[p];
+    return {tr:stem+suf, html: p===3 && !v.markEnd ? stem+suf : `${stem}<mark>${suf}</mark>`, ar:v.arF[p], de:`${PRON[p].de} ${v.deF[p]}`};
+  }
   if(tense==="pres"){
     const [pre, stem] = v.pAlt?.[p] || [PRE[p], v.pStem], end = PRE_END[p], tr = pre+stem+end;
     const html = `<mark>${pre}</mark>${stem}${end==="īna"?`<mark>īna</mark>`:end}`;
@@ -544,6 +644,15 @@ const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = r
 const TENSE_DE = {pres:"Präsens", perf:"Perfekt"};
 
 function explain(tense, p, v){
+  if(v?.markEnd){ // haben = ʿinda + Endung
+    const end = v.trP[p][2], f = v.trP[p].join("");
+    return tense==="pres" ? `haben, ${PRON[p].de}: ʿinda + Endung -${end} → ${f}.` : `hatte, ${PRON[p].de}: kāna bleibt immer gleich, dahinter ${f} (Endung -${end}).`;
+  }
+  if(tense==="pres" && v?.trP){
+    const [pre,,end] = v.trP[p];
+    return `Präsens, ${PRON[p].de}: Vorsilbe ${pre}-${p===2 ? ` und Endung -${end}` : ""}.`;
+  }
+  if(tense==="perf" && v?.trF) return p===3 ? `Perfekt, er: Grundform ${v.tr}.` : `Perfekt, ${PRON[p].de}: Endung -${v.trF[p][1]}.`;
   if(tense==="pres"){
     if(v?.pAlt?.[p]) return `Präsens, ${PRON[p].de}: Vorsilbe a- verschmilzt mit dem Stamm zu ${v.pAlt[p][0]}-.`;
     return p===2 ? "Präsens, du (f.): Vorsilbe ta- und Endung -īna." : `Präsens, ${PRON[p].de}: Vorsilbe ${PRE[p]}-.`;
@@ -701,51 +810,65 @@ document.getElementById("gapRoot").addEventListener("click", e=>{
 
 /* ---------- VOKABELN ---------- */
 // flashcards: reveal, then rate yourself; "noch nicht" puts the card back a few places later
-const NEW_FROM = 5; // VERBS from this index on were added later
-const vocPrefs = {dir: store.get("vocDir","de2ar"), set: store.get("vocSet","all")};
+const VOCAB = [
+  ...VERBS.map(v => ({kind:"v", de:v.de, tr:v.tr, ar:v.ar, k4:!!v.k4, v})),
+  ...WORDS.map(w => ({...w, k4:true}))
+];
+const KINDS = [["all","Alle"],["v","Verben"],["n","Substantive"],["a","Adjektive & mehr"],["z","Ordnungszahlen"]];
+const vocPrefs = {dir: store.get("vocDir","de2ar"), kind: store.get("vocKind","all"), set: store.get("vocSet","all")};
+if(!["all","k4"].includes(vocPrefs.set)) vocPrefs.set = "all";
+if(!KINDS.some(k => k[0]===vocPrefs.kind)) vocPrefs.kind = "all";
+const vocPick = (kind, set) => VOCAB.map((_,i)=>i).filter(i => (kind==="all" || VOCAB[i].kind===kind) && (set==="all" || VOCAB[i].k4));
 let voc = null;
 
 function vocStart(ids){
   voc = {queue:shuffle(ids), total:ids.length, missed:new Set(), flipped:false, ids};
   renderVoc(); window.scrollTo({top:0});
 }
-function vocWord(v){ // Arabic side according to the script toggle
+function vocWord(w){ // Arabic side according to the script toggle
   const s = state.script;
-  return (s!=="tr" ? `<div class="w-ar">${v.ar}</div>` : "") + (s!=="ar" ? `<div class="w-tr">${v.tr}</div>` : "");
+  return (s!=="tr" ? `<div class="w-ar">${w.ar}</div>` : "") + (s!=="ar" ? `<div class="w-tr">${w.tr}</div>` : "");
+}
+const inScript = (tr, ar) => [state.script!=="ar" ? tr : "", state.script!=="tr" ? `<span class="ar">${ar}</span>` : ""].join(" ");
+function vocExtra(w){ // extra lines on the back of the card
+  const out = [];
+  if(w.v){ const p = form(w.v,"pres",3); out.push(`Präsens: ${inScript(p.tr, p.ar)} (er ${w.v.deP[3]})`); }
+  if(w.fem) out.push(`weiblich: ${inScript(w.fem[0], w.fem[1])}`);
+  if(w.note) out.push(w.note);
+  return out.map(t => `<div class="w-sub">${t}</div>`).join("");
 }
 function renderVoc(){
   const root = document.getElementById("vocRoot");
   if(!voc){
-    const nAll = VERBS.length, nNew = VERBS.length-NEW_FROM;
-    const seg = (key, opts) => `<div class="seg" role="group">${opts.map(([val,label,small])=>
-      `<button data-vset="${key}:${val}" aria-pressed="${vocPrefs[key]===val}">${label}<small>${small}</small></button>`).join("")}</div>`;
+    const seg = (key, opts) => `<div class="seg" role="group">${opts.map(([val,label,small],i)=>
+      `<button data-vset="${key}:${val}" aria-pressed="${vocPrefs[key]===val}"${key==="kind" && i===0 ? ` class="span2"` : ""}>${label}<small>${small}</small></button>`).join("")}</div>`;
+    const n = vocPick(vocPrefs.kind, vocPrefs.set).length;
     root.innerHTML = `<p class="lead">Karte ansehen, Antwort überlegen, aufdecken. Was du noch nicht wusstest, kommt in der Runde nochmal dran.</p>
       <p class="voc-label">Richtung</p>${seg("dir",[["de2ar","Deutsch → Arabisch","wohnen → sakana"],["ar2de","Arabisch → Deutsch","sakana → wohnen"]])}
-      <p class="voc-label">Wörter</p>${seg("set",[["all",`Alle ${nAll}`,"ganze Liste"],["new",`Nur neue ${nNew}`,"essen, sitzen, spielen …"]])}
-      <button class="btn" id="voc-start" data-voc="start">Los geht's</button>`;
+      <p class="voc-label">Welche Wörter</p>${seg("set",[["all","Alle",`${vocPick("all","all").length} Wörter`],["k4","Nur Kapitel 4",`${vocPick("all","k4").length} Wörter`]])}
+      <p class="voc-label">Wortart</p>${seg("kind", KINDS.map(([k,label]) => [k, label, `${vocPick(k, vocPrefs.set).length}`]))}
+      <button class="btn" id="voc-start" data-voc="start" ${n ? "" : "disabled"}>${n ? `Los geht's · ${n} Karten` : "Keine Wörter in dieser Auswahl"}</button>`;
     return;
   }
   if(!voc.queue.length){
     const missed = [...voc.missed], first = voc.total-missed.length;
     root.innerHTML = `<div class="card result"><div class="eyebrow">Geschafft</div><div class="big">${first}/${voc.total}</div>
       <p>${missed.length ? "auf Anhieb gewusst. Diese Wörter brauchten eine zweite Runde:" : "Alle auf Anhieb gewusst! مُمْتَاز"}</p>
-      ${missed.length ? `<div class="miss-list">${missed.map(i=>`<span>${VERBS[i].de} · ${VERBS[i].tr}</span>`).join("")}</div>` : ""}
+      ${missed.length ? `<div class="miss-list">${missed.map(i=>`<span>${VOCAB[i].de} · ${VOCAB[i].tr}</span>`).join("")}</div>` : ""}
       ${missed.length ? `<button class="btn" id="voc-hard" data-voc="hard">Nur diese nochmal üben</button>` : ""}
       <div class="btn-row"><button class="btn ghost" id="voc-back" data-voc="back">Andere Auswahl</button><button class="btn${missed.length?" ghost":""}" id="voc-again" data-voc="again">Alle nochmal</button></div></div>`;
     if(!voc.celebrated){ voc.celebrated = true; if(!missed.length) confettiRain(); }
     return;
   }
-  const v = VERBS[voc.queue[0]], done = voc.total - voc.queue.length;
-  const question = vocPrefs.dir==="de2ar" ? `<div class="w-de">${v.de}</div>` : vocWord(v);
-  const answer = vocPrefs.dir==="de2ar" ? vocWord(v) : `<div class="w-de">${v.de}</div>`;
-  const pres = form(v,"pres",3);
+  const w = VOCAB[voc.queue[0]], done = voc.total - voc.queue.length;
+  const question = vocPrefs.dir==="de2ar" ? `<div class="w-de">${w.de}</div>` : vocWord(w);
+  const answer = vocPrefs.dir==="de2ar" ? vocWord(w) : `<div class="w-de">${w.de}</div>`;
   root.innerHTML = `<div class="progress"><div class="bar"><i style="width:${done/voc.total*100}%"></i></div><span>${done}/${voc.total} gelernt</span></div>
     <div class="card flash">
       <div class="eyebrow">${vocPrefs.dir==="de2ar" ? "Wie heißt das auf Arabisch?" : "Was bedeutet das?"}</div>
       ${question}
-      ${voc.flipped ? `<hr>${answer}
-        <div class="w-sub">Präsens: ${state.script!=="ar" ? pres.tr : ""} ${state.script!=="tr" ? `<span class="ar">${pres.ar}</span>` : ""} (er ${v.deP[3]})</div>
-        <button class="speak" data-say="${v.ar}" aria-label="${v.tr} anhören">${SPEAK_SVG}</button>` : ""}
+      ${voc.flipped ? `<hr>${answer}${vocExtra(w)}
+        <button class="speak" data-say="${w.ar}" aria-label="${w.tr} anhören">${SPEAK_SVG}</button>` : ""}
     </div>
     ${voc.flipped
       ? `<div class="btn-row"><button class="btn ghost" id="voc-no" data-voc="no">Noch nicht</button><button class="btn" id="voc-yes" data-voc="yes">Wusste ich ✓</button></div>`
@@ -753,10 +876,10 @@ function renderVoc(){
 }
 document.getElementById("vocRoot").addEventListener("click", e=>{
   const s = e.target.closest("[data-vset]");
-  if(s){ const [k,val] = s.dataset.vset.split(":"); vocPrefs[k] = val; store.set(k==="dir"?"vocDir":"vocSet", val); return renderVoc(); }
+  if(s){ const [k,val] = s.dataset.vset.split(":"); vocPrefs[k] = val; store.set({dir:"vocDir", set:"vocSet", kind:"vocKind"}[k], val); return renderVoc(); }
   const b = e.target.closest("[data-voc]"); if(!b) return;
   const a = b.dataset.voc;
-  if(a==="start") return vocStart(VERBS.map((_,i)=>i).filter(i => vocPrefs.set==="all" || i>=NEW_FROM));
+  if(a==="start") return vocStart(vocPick(vocPrefs.kind, vocPrefs.set));
   if(a==="again") return vocStart(voc.ids);
   if(a==="hard") return vocStart([...voc.missed]);
   if(a==="back"){ voc = null; return renderVoc(); }
