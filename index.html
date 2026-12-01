@@ -80,6 +80,8 @@ h2{font-family:var(--f-display);font-size:1.3rem;margin:22px 0 6px;text-wrap:bal
 .chip[aria-pressed="true"] small{color:inherit;opacity:.85}
 
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--sunk);border-radius:12px;padding:4px;gap:4px;margin-block:8px 12px}
+.seg.three{grid-template-columns:repeat(3,1fr)}
+.seg.three button{padding-inline:4px}
 .seg button{border:0;background:none;padding:9px;border-radius:9px;font-weight:700;color:var(--muted);line-height:1.2}
 .seg button small{display:block;font-weight:400;font-size:.75rem}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.1)}
@@ -216,9 +218,10 @@ nav.tabs button[aria-current="page"]{color:var(--accent)}
     <h2>Konjugationstabelle</h2>
     <p class="lead">Wähle ein Verb. Die gelb markierten Teile zeigen, woran man die Person erkennt.</p>
     <div class="chips" id="verbChips" role="group" aria-label="Verb"></div>
-    <div class="seg" role="group" aria-label="Zeit">
+    <div class="seg three" role="group" aria-label="Zeit">
       <button id="t-pres" data-tense="pres">Präsens<small>Muḍāriʿ · المضارع</small></button>
       <button id="t-perf" data-tense="perf">Perfekt<small>Māḍī · الماضي</small></button>
+      <button id="t-imp" data-tense="imp">Befehl<small>Amr · الأمر</small></button>
     </div>
     <div class="rule" id="verbNote" hidden></div>
     <ul class="conj" id="conjList"></ul>
@@ -253,6 +256,17 @@ nav.tabs button[aria-current="page"]{color:var(--accent)}
         <div><b>-nā</b><span class="ar">ـْنَا</span><span>wir</span></div>
       </div>
       <div class="example" id="exPerf"></div>
+    </div>
+    <div class="rule">
+      <h3>Befehl: du-Form ohne ta- und -u</h3>
+      <p>Nimm die du-Form im Präsens, lass vorne ta- und hinten -u weg. Fängt der Rest mit zwei Konsonanten an, kommt ein Hilfsvokal davor: u-, wenn im Stamm ein u steht, sonst i-. Für eine Frau wird aus -īna einfach -ī.</p>
+      <div class="affix">
+        <div><b>taktubu → uktub!</b><span>schreib! (Mann)</span></div>
+        <div><b>tashrabu → ishrab!</b><span>trink! (Mann)</span></div>
+        <div><b>tatakallamu → takallam!</b><span>sprich! (ohne Hilfsvokal)</span></div>
+        <div><b>taktubīna → uktubī!</b><span>schreib! (Frau)</span></div>
+      </div>
+      <p class="example">Kurze Sonderformen: kul! (iss), qul! (sag), nam! (schlaf), kun! (sei), zur! (besuch), aʿṭi! (gib). Zu ʿinda (haben) gibt es keinen Befehl.</p>
     </div>
     <div class="rule">
       <h3>Achtung: zweimal „ta-“</h3>
@@ -412,6 +426,32 @@ const VERBS = [
    arF:["سَمِعْتُ","سَمِعْتَ","سَمِعْتِ","سَمِعَ","سَمِعَتْ","سَمِعْنَا"]}
 ];
 
+// Befehl (Imperativ) nur für du (m.) / du (f.). tr: [Hilfsvokal, Stamm] → m. ohne Endung, f. mit -ī;
+// Sonderformen geben beide Formen als [vorne, Stamm, Endung] an. Zu ʿinda (haben) gibt es keinen Befehl.
+const IMP = {
+  sakana:{de:"wohn!", tr:["u","skun"], ar:["اُسْكُنْ","اُسْكُنِي"]},
+  takallama:{de:"sprich!", tr:["","takallam"], ar:["تَكَلَّمْ","تَكَلَّمِي"]},
+  qaraa:{de:"lies!", tr:["i","qra'"], ar:["اِقْرَأْ","اِقْرَئِي"]},
+  shariba:{de:"trink!", tr:["i","shrab"], ar:["اِشْرَبْ","اِشْرَبِي"]},
+  dhahaba:{de:"geh!", tr:["i","dhhab"], ar:["اِذْهَبْ","اِذْهَبِي"]},
+  akala:{de:"iss!", tr:[["","kul",""],["","kul","ī"]], ar:["كُلْ","كُلِي"], note:"Kurzform: kul! statt u'kul."},
+  jalasa:{de:"setz dich!", tr:["i","jlis"], ar:["اِجْلِسْ","اِجْلِسِي"]},
+  laiba:{de:"spiel!", tr:["i","lʿab"], ar:["اِلْعَبْ","اِلْعَبِي"]},
+  nama:{de:"schlaf!", tr:[["","nam",""],["","nām","ī"]], ar:["نَمْ","نَامِي"], note:"Hohles Verb: für einen Mann wird das ā kurz (nam!), für eine Frau bleibt es lang (nāmī!)."},
+  kataba:{de:"schreib!", tr:["u","ktub"], ar:["اُكْتُبْ","اُكْتُبِي"]},
+  faala:{de:"mach!", tr:["i","fʿal"], ar:["اِفْعَلْ","اِفْعَلِي"]},
+  qala:{de:"sag!", tr:[["","qul",""],["","qūl","ī"]], ar:["قُلْ","قُولِي"], note:"Hohles Verb: für einen Mann kurz (qul!), für eine Frau lang (qūlī!)."},
+  kana:{de:"sei!", tr:[["","kun",""],["","kūn","ī"]], ar:["كُنْ","كُونِي"], note:"Hohles Verb: für einen Mann kurz (kun!), für eine Frau lang (kūnī!)."},
+  tamanna:{de:"wünsch dir!", tr:[["","tamanna",""],["","tamanna","y"]], ar:["تَمَنَّ","تَمَنَّيْ"], note:"Das lange -ā am Ende wird kurz: tamanna! Für eine Frau: tamannay!"},
+  zara:{de:"besuch!", tr:[["","zur",""],["","zūr","ī"]], ar:["زُرْ","زُورِي"], note:"Hohles Verb: für einen Mann kurz (zur!), für eine Frau lang (zūrī!)."},
+  amila:{de:"arbeite!", tr:["i","ʿmal"], ar:["اِعْمَلْ","اِعْمَلِي"]},
+  ata:{de:"gib!", tr:[["a","ʿṭi",""],["a","ʿṭ","ī"]], ar:["أَعْطِ","أَعْطِي"], note:"Vorne steht a- (mit Hamza): aʿṭi! für einen Mann (kurzes i am Ende), aʿṭī! für eine Frau."},
+  taallama:{de:"lern!", tr:["","taʿallam"], ar:["تَعَلَّمْ","تَعَلَّمِي"]},
+  samia:{de:"hör zu!", tr:["i","smaʿ"], ar:["اِسْمَعْ","اِسْمَعِي"]}
+};
+VERBS.forEach(v => { if(IMP[v.id]) v.imp = IMP[v.id]; });
+const IMP_P = [1,2]; // du (m.), du (f.)
+
 // Vokabeln ohne Konjugation (Kapitel 4). fem = weibliche Form, note = Zusatzinfo auf der Rückseite
 const WORDS = [
   {kind:"n", de:"Seite", tr:"ṣafḥa", ar:"صَفْحَة"},
@@ -463,6 +503,12 @@ const WORDS = [
 
 // One form = {tr, html (translit with marked affix), ar, de}
 function form(v, tense, p){
+  if(tense==="imp"){
+    const x = v.imp; if(!x || !IMP_P.includes(p)) return null;
+    const [pre, stem, end] = typeof x.tr[0]==="string" ? [x.tr[0], x.tr[1], p===2 ? "ī" : ""] : x.tr[p-1];
+    return {tr:pre+stem+end, html:`${pre?`<mark>${pre}</mark>`:""}${stem}${end?`<mark>${end}</mark>`:""}`, ar:x.ar[p-1],
+      de:`${x.de} (zu ${p===1 ? "einem Mann" : "einer Frau"})`};
+  }
   // verbs outside the stem pattern (ʿinda, aʿṭā, tamannā) list their split forms: pres [pre, stem, end], perf [stem, suffix]
   if(tense==="pres" && v.trP){
     const [pre, stem, end] = v.trP[p];
@@ -611,13 +657,16 @@ function renderLearn(){
   document.getElementById("verbChips").innerHTML = VERBS.map((v,i)=>
     `<button class="chip" id="verb-${v.id}" data-verb="${i}" aria-pressed="${i===state.verb}">${v.de}<small>${v.tr} · <span class="ar">${v.ar}</span></small></button>`).join("");
   document.querySelectorAll("[data-tense]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tense===state.tense));
-  const v = VERBS[state.verb], note = document.getElementById("verbNote");
-  note.hidden = !v.note; note.innerHTML = v.note ? `<span class="eyebrow">Besonderheit</span><p>${v.note}</p>` : "";
-  document.getElementById("conjList").innerHTML = PRON.map((p,i)=>{
-    const f = form(v, state.tense, i);
-    return `<li><div class="pron"><b>${p.tr}</b><span>${p.de}</span></div>
+  const v = VERBS[state.verb], note = document.getElementById("verbNote"), imp = state.tense==="imp";
+  const text = imp ? (v.imp ? v.imp.note : `Zu „${v.de}“ gibt es keinen Befehl.`) : v.note;
+  note.hidden = !text; note.innerHTML = text ? `<span class="eyebrow">Besonderheit</span><p>${text}</p>` : "";
+  const persons = imp ? (v.imp ? IMP_P : []) : PRON.map((_,i)=>i);
+  document.getElementById("conjList").hidden = !persons.length;
+  document.getElementById("conjList").innerHTML = persons.map(i=>{
+    const p = PRON[i], f = form(v, state.tense, i);
+    return `<li><div class="pron"><b>${imp ? (i===1 ? "an ihn" : "an sie") : p.tr}</b><span>${p.de}</span></div>
       <div class="form">${showForm(f)}<div class="de">${f.de}</div></div>
-      <button class="speak" data-say="${p.ar} ${f.ar}" aria-label="${p.tr} ${f.tr} anhören">${SPEAK_SVG}</button></li>`;
+      <button class="speak" data-say="${imp ? "" : p.ar+" "}${f.ar}" aria-label="${f.tr} anhören">${SPEAK_SVG}</button></li>`;
   }).join("");
   document.getElementById("ttsHint").hidden = !canSpeak;
 }
@@ -641,9 +690,15 @@ function renderRules(){
 /* ---------- QUIZ ---------- */
 const rnd = n => Math.floor(Math.random()*n);
 const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = rnd(i+1); [a[i],a[j]] = [a[j],a[i]]; } return a; };
-const TENSE_DE = {pres:"Präsens", perf:"Perfekt"};
+const TENSE_DE = {pres:"Präsens", perf:"Perfekt", imp:"Befehl"};
 
 function explain(tense, p, v){
+  if(tense==="imp"){
+    const pr = form(v,"pres",p), f = form(v,"imp",p), who = p===1 ? "einen Mann" : "eine Frau";
+    if(v.imp.note) return `Befehl an ${who}: ${f.tr}! Sonderform – ${v.imp.note}`;
+    const pre = v.imp.tr[0];
+    return `Befehl an ${who}: aus ${pr.tr} wird ${f.tr}! (ohne ta-, ${p===1 ? "ohne -u" : "-īna wird -ī"}${pre ? `, Hilfsvokal ${pre}-` : ""})`;
+  }
   if(v?.markEnd){ // haben = ʿinda + Endung
     const end = v.trP[p][2], f = v.trP[p].join("");
     return tense==="pres" ? `haben, ${PRON[p].de}: ʿinda + Endung -${end} → ${f}.` : `hatte, ${PRON[p].de}: kāna bleibt immer gleich, dahinter ${f} (Endung -${end}).`;
@@ -663,7 +718,10 @@ function explain(tense, p, v){
 // distractors: same verb, other person or other tense; unique by translit
 function distractors(vi, tense, p, n=3){
   const v = VERBS[vi], right = form(v,tense,p).tr, pool = [];
-  for(const t of ["pres","perf"]) for(let i=0;i<6;i++){ const f = form(v,t,i); if(f.tr!==right && !pool.some(x=>x.f.tr===f.tr)) pool.push({f,t,i}); }
+  // Befehl-Formen nur als Ablenker, wenn nach dem Befehl gefragt wird
+  for(const t of tense==="imp" ? ["imp","pres","perf"] : ["pres","perf"]) for(const i of t==="imp" ? IMP_P : [0,1,2,3,4,5]){
+    const f = form(v,t,i); if(f.tr!==right && !pool.some(x=>x.f.tr===f.tr)) pool.push({f,t,i});
+  }
   const sameT = shuffle(pool.filter(x=>x.t===tense)), other = shuffle(pool.filter(x=>x.t!==tense));
   return [...sameT.slice(0,2), ...other].slice(0,n);
 }
@@ -673,10 +731,12 @@ const MODES = [
   {id:"ar2de", title:"Arabisch → Deutsch", desc:"„sharibnā“ – was bedeutet das?"},
   {id:"build", title:"Form bilden", desc:"Pronomen, Verb und Zeit sind gegeben."},
 ];
-let quiz = null;
+let quiz = null, quizImp = store.get("quizImp", false);
 
 function makeQuestion(mode){
-  const vi = rnd(VERBS.length), tense = Math.random()<.5 ? "pres" : "perf", p = rnd(6), v = VERBS[vi], f = form(v,tense,p);
+  const tenses = quizImp ? ["pres","perf","imp"] : ["pres","perf"], tense = tenses[rnd(tenses.length)];
+  const pool = tense==="imp" ? VERBS.map((_,i)=>i).filter(i=>VERBS[i].imp) : VERBS.map((_,i)=>i);
+  const vi = pool[rnd(pool.length)], p = tense==="imp" ? IMP_P[rnd(2)] : rnd(6), v = VERBS[vi], f = form(v,tense,p);
   const ds = distractors(vi,tense,p);
   if(mode==="ar2de"){
     const opts = shuffle([{label:f.de, ok:true}, ...ds.map(d=>({label:d.f.de, ok:false}))]);
@@ -692,7 +752,11 @@ function renderQuiz(){
   const root = document.getElementById("quizRoot");
   if(!quiz){
     const best = store.get("best",{});
-    root.innerHTML = `<p class="lead">10 Fragen pro Runde, gemischt aus allen ${VERBS.length} Verben und beiden Zeiten.</p>
+    root.innerHTML = `<p class="lead">10 Fragen pro Runde, gemischt aus allen ${VERBS.length} Verben.</p>
+      <div class="seg" role="group" aria-label="Zeiten">
+        <button id="qimp-off" data-qimp="0" aria-pressed="${!quizImp}">Präsens + Perfekt<small>wie bisher</small></button>
+        <button id="qimp-on" data-qimp="1" aria-pressed="${quizImp}">+ Befehl<small>uktub!, ishrab! …</small></button>
+      </div>
       <div class="mode-pick">${MODES.map((m,i)=>`<button class="mode" id="mode-${m.id}" data-mode="${m.id}"><span class="num">${i+1}</span><div><b>${m.title}</b><span>${m.desc}${best[m.id]!=null?` · Bestwert ${best[m.id]}/10`:""}</span></div></button>`).join("")}</div>`;
     return;
   }
@@ -713,6 +777,8 @@ function renderQuiz(){
     <div id="qFeedback"></div></div>`;
 }
 document.getElementById("quizRoot").addEventListener("click", e=>{
+  const qi = e.target.closest("[data-qimp]");
+  if(qi){ quizImp = qi.dataset.qimp==="1"; store.set("quizImp", quizImp); renderQuiz(); return; }
   const m = e.target.closest("[data-mode]");
   if(m){ quiz = {mode:m.dataset.mode, i:0, score:0, qs:Array.from({length:10},()=>makeQuestion(m.dataset.mode)), answered:false}; renderQuiz(); return; }
   const qb = e.target.closest("[data-q]");
@@ -833,6 +899,7 @@ const inScript = (tr, ar) => [state.script!=="ar" ? tr : "", state.script!=="tr"
 function vocExtra(w){ // extra lines on the back of the card
   const out = [];
   if(w.v){ const p = form(w.v,"pres",3); out.push(`Präsens: ${inScript(p.tr, p.ar)} (er ${w.v.deP[3]})`); }
+  if(w.v?.imp){ const b = form(w.v,"imp",1); out.push(`Befehl: ${inScript(b.tr+"!", b.ar)} (${w.v.imp.de})`); }
   if(w.fem) out.push(`weiblich: ${inScript(w.fem[0], w.fem[1])}`);
   if(w.note) out.push(w.note);
   return out.map(t => `<div class="w-sub">${t}</div>`).join("");
